@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <!-- 中国红渐变 -->
+    <linearGradient id="redGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#C41A1A;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#8B0000;stop-opacity:1" />
+    </linearGradient>
+    <!-- 金色渐变 -->
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#D4A847;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#B8860B;stop-opacity:1" />
+    </linearGradient>
+    <!-- 花朵渐变 -->
+    <radialGradient id="flowerGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#FF6B8A;stop-opacity:0.9" />
+      <stop offset="100%" style="stop-color:#C41A1A;stop-opacity:0.6" />
+    </radialGradient>
+  </defs>
+
+  <!-- 背景：方形印章外框（古典边框） -->
+  <rect x="10" y="10" width="180" height="180" rx="8" ry="8"
+        fill="url(#redGrad)" stroke="#8B0000" stroke-width="3" />
+
+  <!-- 内边框（双线框效果） -->
+  <rect x="20" y="20" width="160" height="160" rx="4" ry="4"
+        fill="none" stroke="#D4A847" stroke-width="1.5" opacity="0.6" />
+
+  <!-- 底部装饰：祥云/水波纹简化（代表太虚幻境） -->
+  <path d="M30 165 Q50 155 70 165 Q90 175 110 165 Q130 155 150 165 Q170 175 185 165 L185 175 Q170 185 150 175 Q130 165 110 175 Q90 185 70 175 Q50 165 30 175 Z"
+        fill="#D4A847" opacity="0.3" />
+
+  <!-- 顶部装饰：飘落的桃花瓣（代表黛玉葬花） -->
+  <g opacity="0.5">
+    <!-- 花瓣1 -->
+    <ellipse cx="45" cy="40" rx="6" ry="4" fill="#FFB6C1" transform="rotate(-20 45 40)" />
+    <!-- 花瓣2 -->
+    <ellipse cx="155" cy="50" rx="5" ry="3.5" fill="#FFB6C1" transform="rotate(25 155 50)" />
+    <!-- 花瓣3 -->
+    <ellipse cx="60" cy="65" rx="4" ry="3" fill="#FFC0CB" transform="rotate(-40 60 65)" />
+  </g>
+
+  <!-- 主要图形：左侧为一株绛珠草（代表林黛玉的前世） -->
+  <g transform="translate(55, 70)">
+    <!-- 茎 -->
+    <path d="M15 80 Q10 60 15 40 Q20 25 15 10" stroke="#2E8B57" stroke-width="2.5" fill="none" />
+    <!-- 叶子 -->
+    <path d="M15 50 Q5 45 8 38 Q12 42 15 45" fill="#3CB371" />
+    <path d="M15 35 Q25 30 22 23 Q18 27 15 30" fill="#3CB371" />
+    <path d="M15 65 Q8 60 10 53 Q14 57 15 60" fill="#2E8B57" />
+    <!-- 红色珠子（绛珠） -->
+    <circle cx="15" cy="10" r="5" fill="url(#flowerGrad)" />
+    <circle cx="13" cy="8" r="1.5" fill="white" opacity="0.5" />
+  </g>
+
+  <!-- 右侧图形：通灵宝玉（代表贾宝玉） -->
+  <g transform="translate(105, 60)">
+    <!-- 玉佩外型（圆形带孔） -->
+    <circle cx="25" cy="30" r="22" fill="none" stroke="#D4A847" stroke-width="3" />
+    <circle cx="25" cy="30" r="18" fill="none" stroke="#D4A847" stroke-width="1" opacity="0.5" />
+    <!-- 玉佩中心的“灵”字简化（古风篆意） -->
+    <text x="25" y="35" font-family="KaiTi, STKaiti, serif" font-size="18"
+          fill="#D4A847" text-anchor="middle" font-weight="bold">灵</text>
+    <!-- 玉佩顶部挂绳孔 -->
+    <circle cx="25" cy="8" r="4" fill="none" stroke="#D4A847" stroke-width="2" />
+    <!-- 流苏穗子 -->
+    <line x1="25" y1="52" x2="25" y2="60" stroke="#D4A847" stroke-width="1.5" />
+    <line x1="20" y1="55" x2="18" y2="62" stroke="#D4A847" stroke-width="1" />
+    <line x1="30" y1="55" x2="32" y2="62" stroke="#D4A847" stroke-width="1" />
+  </g>
+
+  <!-- 中部连接：命运红绳（象征木石前盟） -->
+  <path d="M70 80 Q85 75 90 80 Q95 85 105 78" stroke="#C41A1A" stroke-width="2" fill="none" stroke-dasharray="4,3" />
+
+  <!-- 主标题：红楼梦（竖排，传统书法风格） -->
+  <g text-anchor="middle">
+    <!-- 红 -->
+    <text x="100" y="118" font-family="KaiTi, STKaiti, SimSun, serif"
+          font-size="22" fill="#D4A847" font-weight="bold" letter-spacing="2">红</text>
+    <!-- 楼 -->
+    <text x="100" y="138" font-family="KaiTi, STKaiti, SimSun, serif"
+          font-size="22" fill="#D4A847" font-weight="bold" letter-spacing="2">楼</text>
+    <!-- 梦 -->
+    <text x="100" y="158" font-family="KaiTi, STKaiti, SimSun, serif"
+          font-size="22" fill="#D4A847" font-weight="bold" letter-spacing="2">梦</text>
+  </g>
+
+  <!-- 右侧落款小字：曹雪芹（极小） -->
+  <text x="165" y="175" font-family="KaiTi, STKaiti, serif" font-size="8"
+        fill="#D4A847" opacity="0.6" text-anchor="end">曹雪芹</text>
+
+  <!-- 左下角小印：太虚幻境（方形小印） -->
+  <rect x="28" y="130" width="22" height="22" fill="none" stroke="#D4A847" stroke-width="1" opacity="0.5" />
+  <text x="39" y="140" font-family="KaiTi, STKaiti, serif" font-size="6"
+        fill="#D4A847" opacity="0.5" text-anchor="middle">太虚</text>
+  <text x="39" y="148" font-family="KaiTi, STKaiti, serif" font-size="6"
+        fill="#D4A847" opacity="0.5" text-anchor="middle">幻境</text>
+
+  <!-- 装饰性角落纹样（简化回形纹） -->
+  <g stroke="#D4A847" stroke-width="1.5" opacity="0.3" fill="none">
+    <!-- 右上角 -->
+    <path d="M165 30 L175 30 L175 40" />
+    <!-- 左下角 -->
+    <path d="M35 175 L25 175 L25 165" />
+  </g>
+</svg>
