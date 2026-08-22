@@ -10,14 +10,24 @@ const router = createRouter({
       component: HomeView,
     },
     {
+      path: '/poems',
+      name: 'poems',
+      component: () => import('../views/PoemListView.vue'),
+    },
+    {
+      path: '/poem/:id',
+      name: 'poem',
+      component: () => import('../views/PoemDetailView.vue'),
+    },
+    {
       path: '/about',
       name: 'about',
-      // route level code-splitting
-      // this generates a separate chunk (About.[hash].js) for this route
-      // which is lazy-loaded when the route is visited.
       component: () => import('../views/AboutView.vue'),
     },
   ],
+  scrollBehavior(to, from, savedPosition) {
+    return savedPosition ?? { top: 0 }
+  },
 })
 
 export default router
