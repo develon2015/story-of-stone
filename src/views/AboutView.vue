@@ -30,9 +30,9 @@ const settings = useSettingsStore()
         {{ st('今提供三卷裝幀，可隨意更替：') }}
       </p>
       <ul class="themes">
-        <li @click="settings.theme = 'ink'">{{ st('水墨留白 —— 疏淡雅正，絹素含煙') }}</li>
-        <li @click="settings.theme = 'gongbi'">{{ st('工筆重彩 —— 泥金硬黃，絢麗堂皇') }}</li>
-        <li @click="settings.theme = 'thread'">{{ st('古籍線裝 —— 黃卷青燈，書香舊氣') }}</li>
+        <li @click="settings.theme = 'ink'">{{ st('水墨留白 —— 宣紙素白，濃墨朱砂，疏朗極簡') }}</li>
+        <li @click="settings.theme = 'gongbi'">{{ st('工筆重彩 —— 絳底泥金，織錦暗紋，夜宴華彩') }}</li>
+        <li @click="settings.theme = 'thread'">{{ st('古籍線裝 —— 舊紙黃卷，青墨雙欄，紙纖紋理') }}</li>
       </ul>
       <p>
         {{

@@ -25,6 +25,12 @@ const layoutOptions: { id: LayoutMode; label: string }[] = [
   { id: 'horizontal', label: '橫排' },
 ]
 
+const fontOptions: { value: number; label: string }[] = [
+  { value: 1, label: '小' },
+  { value: 1.5, label: '中' },
+  { value: 2, label: '大' },
+]
+
 const navItems = computed(() => [
   { to: '/', label: st('卷首') },
   { to: '/poems', label: st('總目') },
@@ -96,6 +102,19 @@ function isActive(to: string): boolean {
             {{ st(opt.label) }}
           </button>
         </div>
+
+        <div class="seg" role="group" :aria-label="st('字號')">
+          <button
+            v-for="opt in fontOptions"
+            :key="opt.value"
+            type="button"
+            class="seg-btn"
+            :class="{ on: settings.fontScale === opt.value }"
+            @click="settings.fontScale = opt.value"
+          >
+            {{ st(opt.label) }}
+          </button>
+        </div>
       </div>
     </div>
   </header>
@@ -161,6 +180,8 @@ function isActive(to: string): boolean {
 
 .switchers {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 0.5rem;
 }
 

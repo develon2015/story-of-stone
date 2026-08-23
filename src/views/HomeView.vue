@@ -3,11 +3,9 @@ import { computed, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import { allPoems, getPoemById } from '@/data/poems'
 import { useT } from '@/composables/useT'
-import { useSettingsStore } from '@/stores/settings'
 import PoemCard from '@/components/PoemCard.vue'
 
 const st = useT()
-const settings = useSettingsStore()
 
 const featuredIds = [
   'zanghua-yin',
@@ -28,7 +26,7 @@ const epigraph = ref(['滿紙荒唐言，一把辛酸淚！', '都云作者癡�
 <template>
   <div class="home">
     <!-- 卷首 · 沉浸式大題 -->
-    <section class="hero" :style="{ '--scale': settings.fontScale }">
+    <section class="hero">
       <div class="hero-wash" aria-hidden="true"></div>
       <span class="hero-bg-char" aria-hidden="true">夢</span>
 
@@ -95,7 +93,7 @@ const epigraph = ref(['滿紙荒唐言，一把辛酸淚！', '都云作者癡�
     font-size: clamp(16rem, 38vw, 30rem);
     line-height: 1;
     color: var(--ink);
-    opacity: 0.045;
+    opacity: var(--hero-char-opacity);
     pointer-events: none;
     user-select: none;
   }
@@ -121,7 +119,7 @@ const epigraph = ref(['滿紙荒唐言，一把辛酸淚！', '都云作者癡�
   margin: 0;
   font-family: var(--font-kai);
   font-weight: 600;
-  font-size: calc(clamp(3.4rem, 9vw, 5.6rem) * var(--scale, 1));
+  font-size: clamp(3.4rem, 9vw, 5.6rem);
   letter-spacing: 0.18em;
   line-height: 1.25;
   color: var(--ink);
@@ -130,7 +128,7 @@ const epigraph = ref(['滿紙荒唐言，一把辛酸淚！', '都云作者癡�
 .hero-subtitle {
   margin: 0;
   font-family: var(--font-kai);
-  font-size: calc(clamp(1.3rem, 3vw, 1.9rem) * var(--scale, 1));
+  font-size: clamp(1.3rem, 3vw, 1.9rem);
   letter-spacing: 0.5em;
   color: var(--ink-soft);
   padding-top: 0.8em;
@@ -145,7 +143,7 @@ const epigraph = ref(['滿紙荒唐言，一把辛酸淚！', '都云作者癡�
   gap: 0.2em;
   padding: 1.6rem 0 0;
   font-family: var(--font-kai);
-  font-size: calc(1.05rem * var(--scale, 1));
+  font-size: 1.05rem;
   letter-spacing: 0.3em;
   line-height: 2;
   color: var(--ink-soft);

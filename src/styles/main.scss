@@ -1,67 +1,87 @@
 // ─── 紅樓夢詩詞鑑賞 · 全域樣式 ───────────────────────────────
-// 三套主題：ink 水墨留白 / gongbi 工筆重彩 / thread 古籍線裝
+// 三套主題，風格迥異：
+//   ink    水墨留白 —— 宣紙素白 · 濃墨朱砂 · 直角無飾（極簡）
+//   gongbi 工筆重彩 —— 絳底泥金 · 織錦暗紋 · 夜宴華彩（深色反轉）
+//   thread 古籍線裝 —— 舊紙黃卷 · 青墨雙欄 · 紙纖紋理（書卷）
+// 差異維度：底色明暗 / 紋理 --texture / 裝幀邊框 --frame-border / 圓角 --card-radius / 印章點綴
 
 :root {
   --font-kai: 'Kaiti SC', 'STKaiti', KaiTi, 'KaiTi TC', 'BiauKai', 'DFKai-SB', cursive, serif;
   --font-song: 'Songti SC', STSong, SimSun, NSimSun, 'Noto Serif CJK SC', 'Source Han Serif SC', 'Noto Serif SC', serif;
 
-  // 水墨留白（默認）
-  --bg: #f7f5f0;
-  --bg-soft: #efede4;
-  --bg-deep: #e8e5d9;
-  --ink: #24211b;
-  --ink-soft: #57534a;
-  --ink-faint: #8d897b;
-  --accent: #94392b;
-  --accent-ink: #f7f5f0;
-  --line: #d9d4c5;
-  --line-strong: #b8b3a0;
+  // ── 水墨留白（默認）──
+  --bg: #f8f7f3;
+  --bg-soft: #f0efe8;
+  --bg-deep: #e7e6de;
+  --ink: #1e1c18;
+  --ink-soft: #4f4c44;
+  --ink-faint: #908c80;
+  --accent: #a4402f;
+  --accent-ink: #f8f7f3;
+  --line: #dfddd3;
+  --line-strong: #b9b6a9;
   --seal-bg: #a4402f;
-  --seal-ink: #f5efe2;
-  --card: #fbfaf6;
-  --shadow: 0 2px 24px rgba(60, 55, 40, 0.08);
-  --hero-wash: radial-gradient(120% 90% at 85% 10%, rgba(80, 78, 68, 0.10), transparent 55%),
-    radial-gradient(90% 70% at 10% 95%, rgba(80, 78, 68, 0.07), transparent 60%);
+  --seal-ink: #f6efe3;
+  --card: #fdfcf9;
+  --shadow: 0 2px 24px rgba(35, 32, 25, 0.06);
+  --shadow-hover: 0 10px 30px rgba(35, 32, 25, 0.13);
+  --texture: none;
+  --card-radius: 0px;
+  --hero-char-opacity: 0.05;
+  --hero-wash: radial-gradient(120% 90% at 85% 10%, rgba(70, 68, 60, 0.09), transparent 55%),
+    radial-gradient(90% 70% at 10% 95%, rgba(70, 68, 60, 0.06), transparent 60%);
   --frame-border: none;
 }
 
 [data-theme='gongbi'] {
-  --bg: #f6e9c9;
-  --bg-soft: #f0ddb2;
-  --bg-deep: #e7d09d;
-  --ink: #3e2a1d;
-  --ink-soft: #6d4c34;
-  --ink-faint: #9c7c59;
-  --accent: #a8342a;
-  --accent-ink: #f9ecca;
-  --line: #cbab6e;
-  --line-strong: #a9854a;
-  --seal-bg: #a8342a;
-  --seal-ink: #f9ecca;
-  --card: #faf0d6;
-  --shadow: 0 2px 24px rgba(120, 84, 30, 0.14);
-  --hero-wash: radial-gradient(120% 90% at 85% 10%, rgba(168, 52, 42, 0.09), transparent 55%),
-    radial-gradient(90% 70% at 10% 95%, rgba(41, 94, 103, 0.08), transparent 60%);
-  --frame-border: 1px solid var(--line-strong);
+  // ── 工筆重彩：深絳夜宴底，泥金勾線，織錦暗紋 ──
+  --bg: #2b1b20;
+  --bg-soft: #372328;
+  --bg-deep: #221418;
+  --ink: #ead8ac;
+  --ink-soft: #c9ac7c;
+  --ink-faint: #977952;
+  --accent: #d4af37;
+  --accent-ink: #2b1b20;
+  --line: rgba(212, 175, 55, 0.18);
+  --line-strong: rgba(212, 175, 55, 0.45);
+  --seal-bg: #d4af37;
+  --seal-ink: #2b1b20;
+  --card: #372329;
+  --shadow: 0 4px 26px rgba(0, 0, 0, 0.45);
+  --shadow-hover: 0 10px 34px rgba(0, 0, 0, 0.6);
+  --texture:
+    repeating-linear-gradient(45deg, rgba(212, 175, 55, 0.035) 0 1px, transparent 1px 16px),
+    repeating-linear-gradient(-45deg, rgba(212, 175, 55, 0.02) 0 1px, transparent 1px 16px);
+  --card-radius: 6px;
+  --hero-char-opacity: 0.08;
+  --hero-wash: radial-gradient(120% 90% at 85% 10%, rgba(212, 175, 55, 0.1), transparent 55%),
+    radial-gradient(90% 70% at 10% 95%, rgba(58, 125, 140, 0.12), transparent 60%);
+  --frame-border: 1px solid rgba(212, 175, 55, 0.45);
 }
 
 [data-theme='thread'] {
-  --bg: #ece3cc;
-  --bg-soft: #e4d8ba;
-  --bg-deep: #d8caa2;
+  // ── 古籍線裝：舊紙黃卷，青墨印文，紙纖橫紋 ──
+  --bg: #eadfc2;
+  --bg-soft: #e1d3ae;
+  --bg-deep: #d4c298;
   --ink: #2f3a46;
   --ink-soft: #4e5a68;
-  --ink-faint: #84909d;
+  --ink-faint: #86929e;
   --accent: #b13a2f;
   --accent-ink: #f4ecd6;
-  --line: #c5b48b;
-  --line-strong: #a3925e;
+  --line: #cdbb90;
+  --line-strong: #a08c58;
   --seal-bg: #b13a2f;
   --seal-ink: #f4ecd6;
-  --card: #f1e9d3;
-  --shadow: 0 2px 24px rgba(90, 80, 50, 0.14);
-  --hero-wash: radial-gradient(120% 90% at 85% 10%, rgba(177, 58, 47, 0.07), transparent 55%),
-    radial-gradient(90% 70% at 10% 95%, rgba(47, 58, 70, 0.08), transparent 60%);
+  --card: #f3ecd4;
+  --shadow: 0 2px 22px rgba(96, 82, 48, 0.16);
+  --shadow-hover: 0 10px 28px rgba(96, 82, 48, 0.24);
+  --texture: repeating-linear-gradient(0deg, rgba(122, 100, 55, 0.045) 0 1px, transparent 1px 5px);
+  --card-radius: 2px;
+  --hero-char-opacity: 0.06;
+  --hero-wash: radial-gradient(120% 90% at 85% 10%, rgba(122, 100, 55, 0.09), transparent 55%),
+    radial-gradient(90% 70% at 10% 95%, rgba(47, 58, 70, 0.07), transparent 60%);
   --frame-border: 3px double var(--line-strong);
 }
 
@@ -77,7 +97,8 @@ html {
 
 body {
   margin: 0;
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image: var(--texture);
   color: var(--ink);
   font-family: var(--font-song);
   font-size: 16px;
@@ -119,7 +140,7 @@ img {
   background: var(--seal-bg);
   color: var(--seal-ink);
   font-family: var(--font-kai);
-  border-radius: 4px;
+  border-radius: 3px;
   box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.35), 0 1px 4px rgba(0, 0, 0, 0.15);
   user-select: none;
 }

@@ -8,9 +8,10 @@
 
 - **前 80 回全部韵文**：共 150 篇——诗、词、曲、赋、诔、偈、联、谜、酒令诸体俱备。名篇如葬花吟、题帕三绝、芙蓉女儿诔、姽嫿词、红楼梦曲、太虚幻境判词、菊花诗、柳絮词、怀古绝句、芦雪庵即景联句等。
 - **简繁体切换**：默认繁体。基于 [opencc-js](https://github.com/nk2028/opencc-js) 词组级转换，界面文案与诗文正文同步切换。
-- **三套主题**：水墨留白（默认）/ 工笔重彩 / 古籍线装，一键换装，即时生效并持久化。
+- **三套迥异主题**：水墨留白（默认）/ 工笔重彩 / 古籍线装，一键换装，即时生效并持久化。
 - **竖排为主、可切横排**：详情页正文竖排右起（`writing-mode: vertical-rl`），超宽时横向卷动，如展书卷。
-- **检索与导航**：总目按回目分组编排；支持按篇名、作者、回目、诗句全文检索；详情页提供前篇/后篇跳转。
+- **字号三档**：小 / 中（默认）/ 大，仅缩放诗文正文，标题不受影响。
+- **检索与导航**：总目按回目分组编排；支持按篇名、作者、回目、诗句全文检索；详情页底部及正文左右提供前篇/后篇跳转，键盘 `←` / `→` 亦可切换上下篇。
 - **设置持久化**：主题、简繁、排版、字号偏好经 localStorage 记忆。
 
 ## 快速开始
@@ -59,7 +60,7 @@ src/
 ├── composables/useT.ts      # 简繁转换 composable：模板中 st('繁體文案')
 ├── utils/script.ts          # toScript()：OpenCC t→cn 转换封装
 ├── components/
-│   ├── AppHeader.vue        # 页头：导航 + 主题/简繁/排版三组切换器
+│   ├── AppHeader.vue        # 页头：导航 + 主题/简繁/排版/字号四组切换器
 │   ├── PoemBody.vue         # 诗文正文渲染（竖排/横排双模式，含分节与落款）
 │   └── PoemCard.vue         # 诗词卡片（总目/检索/名篇共用）
 └── views/
@@ -116,13 +117,13 @@ const st = useT()
 
 ### 3. 主题系统：CSS 变量 + `data-theme`
 
-三套主题各定义一组 CSS 自定义属性（`src/styles/main.scss`），经 `<html data-theme="...">` 切换：
+三套主题各定义一组 CSS 自定义属性（`src/styles/main.scss`），经 `<html data-theme="...">` 切换，风格迥异：
 
-- `ink` 水墨留白——素绢淡墨，疏朗雅正
-- `gongbi` 工笔重彩——泥金暖黄，绚丽堂皇
-- `thread` 古籍线装——旧纸青灰，双线书框
+- `ink` 水墨留白——宣纸素白 + 浓墨朱砂，直角无饰、无纹理，极简水墨
+- `gongbi` 工笔重彩——**深色主题**：深绛底 + 泥金勾线，织锦交叉暗纹（`repeating-linear-gradient`），圆角卡片
+- `thread` 古籍线装——旧纸黄卷 + 青墨，纸纤维横纹，双线书框（`3px double`）
 
-组件只引用变量（`var(--ink)`、`var(--card)` 等），不写死颜色，故主题对全部页面自动生效。`--frame-border` 区分装帧边框（无 / 细线 / 双线）。
+组件只引用变量（`var(--ink)`、`var(--card)` 等），不写死颜色，故主题对全部页面自动生效。差异化维度：底色明暗（gongbi 为明暗反转）、`--texture` 纹理、`--frame-border` 装帧边框、`--card-radius` 圆角、`--shadow` / `--shadow-hover`、`--hero-char-opacity` 等。
 
 ### 4. 竖排排版
 
@@ -132,9 +133,15 @@ const st = useT()
 - **横排**：常规居中排版。
 - 字号统一受 `--scale`（设置中的 fontScale）缩放。
 
-### 5. 设置持久化
+### 5. 字号与翻篇导航
 
-`stores/settings.ts` 以 `watch` 监听全部设置项，变更即写 localStorage（key：`sos-settings`）并同步 `document.documentElement.dataset.theme`；启动时回读。
+- **字号**：`fontScale` 取 `1 / 1.5 / 2`（小 / 中 / 大，默认中），经 `--scale` CSS 变量仅作用于 `PoemBody` 正文（标题、界面控件不受影响）。
+- **翻篇**：`PoemDetailView` 正文左右各一枚半嵌式悬浮箭头，`opacity` 默认 0，`.reading-wrap:hover` 时显现（`@media (hover: hover)` 限定指针设备；触屏常显半透明）；`window` 上的 `keydown` 监听 `←` / `→` 调 `router.push` 切换上下篇，输入控件聚焦时不拦截。
+- 注意 `prev` / `next` 须为独立 `computed`——同路由参数变化时组件复用，解构 `computed().value` 会丢失响应性。
+
+### 6. 设置持久化
+
+`stores/settings.ts` 以 `watch` 监听全部设置项，变更即写 localStorage（key：`sos-settings`，含 `version` 字段）并同步 `document.documentElement.dataset.theme`；启动时回读。无 `version` 的旧数据视为遗留默认值，`fontScale` 重置为新默认「中」。
 
 ## 数据校验纪要
 

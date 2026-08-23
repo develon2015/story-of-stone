@@ -2,11 +2,9 @@
 import { computed, ref } from 'vue'
 import { allPoems, groupByChapter } from '@/data/poems'
 import { useT } from '@/composables/useT'
-import { useSettingsStore } from '@/stores/settings'
 import PoemCard from '@/components/PoemCard.vue'
 
 const st = useT()
-const settings = useSettingsStore()
 
 const keyword = ref('')
 
@@ -113,7 +111,7 @@ const totalLabel = computed(() => st(`凡 ${allPoems.length} 篇`))
   width: 100%;
   background: var(--card);
   border: 1px solid var(--line-strong);
-  border-radius: 3px;
+  border-radius: var(--card-radius);
   padding: 0.65em 1.1em;
   font-family: var(--font-kai);
   font-size: 0.95rem;

@@ -37,14 +37,14 @@ const preview = computed(() => {
   display: block;
   background: var(--card);
   border: var(--frame-border);
-  border-radius: 4px;
+  border-radius: var(--card-radius);
   padding: 1.2rem 1.3rem 1.4rem;
   box-shadow: var(--shadow);
   transition: transform 0.28s ease, box-shadow 0.28s ease;
 
   &:hover {
     transform: translateY(-3px);
-    box-shadow: 0 10px 32px rgba(60, 55, 40, 0.16);
+    box-shadow: var(--shadow-hover);
 
     .title {
       color: var(--accent);

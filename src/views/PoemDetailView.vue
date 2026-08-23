@@ -1,17 +1,36 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import { RouterLink, useRoute } from 'vue-router'
+import { computed, onMounted, onUnmounted } from 'vue'
+import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { getPoemById, neighborsOf } from '@/data/poems'
 import { useT } from '@/composables/useT'
 import { useSettingsStore } from '@/stores/settings'
 import PoemBody from '@/components/PoemBody.vue'
 
 const route = useRoute()
+const router = useRouter()
 const st = useT()
 const settings = useSettingsStore()
 
 const poem = computed(() => getPoemById(String(route.params.id)))
-const { prev, next } = computed(() => neighborsOf(String(route.params.id))).value
+// 須保持 computed：同路由參數變化時組件復用，解構 .value 會丟失響應性
+const prev = computed(() => neighborsOf(String(route.params.id)).prev)
+const next = computed(() => neighborsOf(String(route.params.id)).next)
+
+function goNeighbor(dir: 'prev' | 'next') {
+  const target = dir === 'prev' ? prev.value : next.value
+  if (target) router.push(`/poem/${target.id}`)
+}
+
+function onKeydown(e: KeyboardEvent) {
+  // 輸入控件聚焦時不攔截方向鍵
+  const el = e.target as HTMLElement | null
+  if (el?.closest?.('input, textarea, select, [contenteditable="true"]')) return
+  if (e.key === 'ArrowLeft') goNeighbor('prev')
+  else if (e.key === 'ArrowRight') goNeighbor('next')
+}
+
+onMounted(() => window.addEventListener('keydown', onKeydown))
+onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 </script>
 
 <template>
@@ -28,9 +47,33 @@ const { prev, next } = computed(() => neighborsOf(String(route.params.id))).valu
       </p>
     </header>
 
-    <!-- 正文 -->
-    <main class="reading-area" :class="{ vertical: settings.layout === 'vertical' }">
-      <PoemBody :poem="poem" byline />
+    <!-- 正文（左右懸浮箭頭：hover 顯現，鍵盤 ←/→ 亦可翻篇） -->
+    <main class="reading-wrap">
+      <button
+        v-if="prev"
+        type="button"
+        class="side-arrow left"
+        :aria-label="st('前一篇')"
+        :title="st(prev.title)"
+        @click="goNeighbor('prev')"
+      >
+        ←
+      </button>
+
+      <div class="reading-area" :class="{ vertical: settings.layout === 'vertical' }">
+        <PoemBody :poem="poem" byline />
+      </div>
+
+      <button
+        v-if="next"
+        type="button"
+        class="side-arrow right"
+        :aria-label="st('後一篇')"
+        :title="st(next.title)"
+        @click="goNeighbor('next')"
+      >
+        →
+      </button>
     </main>
 
     <!-- 按語 -->
@@ -86,7 +129,8 @@ const { prev, next } = computed(() => neighborsOf(String(route.params.id))).valu
   margin: 0.7rem 0 0;
   font-family: var(--font-kai);
   font-weight: 600;
-  font-size: calc(2.1rem * var(--scale, 1));
+  font-size: 2.1rem;
+  line-height: normal;
   letter-spacing: 0.15em;
   color: var(--ink);
 }
@@ -118,10 +162,14 @@ const { prev, next } = computed(() => neighborsOf(String(route.params.id))).valu
 }
 
 /* ── 正文 ── */
+.reading-wrap {
+  position: relative;
+}
+
 .reading-area {
   background: var(--card);
   border: var(--frame-border);
-  border-radius: 4px;
+  border-radius: var(--card-radius);
   box-shadow: var(--shadow);
   padding: 2.2rem clamp(1.2rem, 4vw, 3rem);
 
@@ -129,6 +177,61 @@ const { prev, next } = computed(() => neighborsOf(String(route.params.id))).valu
     height: min(72vh, 780px);
     display: flex;
     justify-content: flex-end; // 豎排自右起讀
+  }
+}
+
+/* 懸浮翻篇箭頭：半嵌於正文左右邊緣，hover 顯現 */
+.side-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 2.5rem;
+  height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--card) 88%, transparent);
+  backdrop-filter: blur(4px);
+  color: var(--ink-soft);
+  font-family: var(--font-kai);
+  font-size: 1.25rem;
+  line-height: 1;
+  opacity: 0;
+  transition: opacity 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+
+  &.left {
+    left: -1.2rem;
+  }
+
+  &.right {
+    right: -1.2rem;
+  }
+
+  &:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  &:focus-visible {
+    opacity: 1;
+  }
+}
+
+// 僅指標設備 hover 顯現；觸屏無 hover，常顯半透明
+@media (hover: hover) {
+  .reading-wrap:hover .side-arrow,
+  .side-arrow:focus-visible {
+    opacity: 1;
+  }
+}
+
+@media (hover: none) {
+  .side-arrow {
+    opacity: 0.75;
+    background: color-mix(in srgb, var(--card) 92%, transparent);
   }
 }
 
@@ -168,7 +271,7 @@ const { prev, next } = computed(() => neighborsOf(String(route.params.id))).valu
   gap: 0.35rem;
   background: var(--card);
   border: var(--frame-border);
-  border-radius: 4px;
+  border-radius: var(--card-radius);
   padding: 1rem 1.3rem;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 
