@@ -108,13 +108,13 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 
 <style scoped lang="scss">
 .detail {
-  padding-block: 2.8rem 4.5rem;
+  padding-block: 0.8rem 2.0rem;
 }
 
 /* ── 題箋 ── */
 .detail-head {
   text-align: center;
-  margin-bottom: 2.4rem;
+  margin-bottom: 0.4rem;
 }
 
 .detail-chapter {
@@ -126,7 +126,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 }
 
 .detail-title {
-  margin: 0.7rem 0 0;
+  margin: 0.0rem 0 0;
   font-family: var(--font-kai);
   font-weight: 600;
   font-size: 2.1rem;
@@ -136,7 +136,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 }
 
 .detail-meta {
-  margin: 1rem 0 0;
+  margin: 0rem 0 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -171,7 +171,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
   border: var(--frame-border);
   border-radius: var(--card-radius);
   box-shadow: var(--shadow);
-  padding: 2.2rem clamp(1.2rem, 4vw, 3rem);
+  padding: 2.0rem clamp(1.2rem, 4vw, 3rem);
 
   &.vertical {
     height: min(72vh, 780px);
@@ -262,7 +262,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1.2rem;
-  margin-top: 3rem;
+  margin-top: 2rem;
 }
 
 .neighbor {

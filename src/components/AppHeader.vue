@@ -122,7 +122,7 @@ function isActive(to: string): boolean {
 
 <style scoped lang="scss">
 .app-header {
-  position: sticky;
+  // position: sticky;
   top: 0;
   z-index: 50;
   background: color-mix(in srgb, var(--bg) 88%, transparent);
