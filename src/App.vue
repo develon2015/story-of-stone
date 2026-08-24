@@ -2,11 +2,13 @@
 import { RouterLink, RouterView } from 'vue-router'
 import AppHeader from '@/components/AppHeader.vue'
 import { useT } from '@/composables/useT'
+import { Analytics } from '@vercel/analytics/vue'
 
 const st = useT()
 </script>
 
 <template>
+  <Analytics />
   <div class="app-shell">
     <AppHeader />
 

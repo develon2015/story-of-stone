@@ -11,6 +11,7 @@
     "type-check": "vue-tsc --build"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "opencc-js": "^1.4.1",
     "pinia": "^4.0.2",
     "vue": "^3.5.40",
