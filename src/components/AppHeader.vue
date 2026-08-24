@@ -10,6 +10,7 @@ const st = useT()
 const route = useRoute()
 
 const themeOptions: { id: ThemeId; label: string }[] = [
+  { id: 'danqing', label: '丹青' },
   { id: 'ink', label: '水墨' },
   { id: 'gongbi', label: '工筆' },
   { id: 'thread', label: '線裝' },

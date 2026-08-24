@@ -27,7 +27,7 @@ function load(): Partial<Persisted> {
 export const useSettingsStore = defineStore('settings', () => {
   const saved = load()
 
-  const theme = ref<ThemeId>(saved.theme ?? 'ink')
+  const theme = ref<ThemeId>(saved.theme ?? 'danqing')
   const script = ref<ScriptVariant>(saved.script ?? 'trad')
   const layout = ref<LayoutMode>(saved.layout ?? 'vertical')
   // 舊版數據（無 version）並無字號切換 UI，其 fontScale 恒為當時默認值 1，
@@ -43,6 +43,7 @@ export const useSettingsStore = defineStore('settings', () => {
   const themeName = computed(
     () =>
       ({
+        danqing: '丹青古豔',
         ink: '水墨留白',
         gongbi: '工筆重彩',
         thread: '古籍線裝',

@@ -1,5 +1,5 @@
 export type ScriptVariant = 'trad' | 'simp'
-export type ThemeId = 'ink' | 'gongbi' | 'thread'
+export type ThemeId = 'danqing' | 'ink' | 'gongbi' | 'thread'
 export type LayoutMode = 'vertical' | 'horizontal'
 
 /**

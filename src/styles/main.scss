@@ -1,8 +1,9 @@
 // ─── 紅樓夢詩詞鑑賞 · 全域樣式 ───────────────────────────────
-// 三套主題，風格迥異：
-//   ink    水墨留白 —— 宣紙素白 · 濃墨朱砂 · 直角無飾（極簡）
-//   gongbi 工筆重彩 —— 絳底泥金 · 織錦暗紋 · 夜宴華彩（深色反轉）
-//   thread 古籍線裝 —— 舊紙黃卷 · 青墨雙欄 · 紙纖紋理（書卷）
+// 多套主題，風格迥異：
+//   danqing 丹青古豔 —— 赭石鋪底 · 青綠疊峰 · 金碧輝映（優雅)
+//   ink     水墨留白 —— 宣紙素白 · 濃墨朱砂 · 直角無飾（極簡）
+//   gongbi  工筆重彩 —— 絳底泥金 · 織錦暗紋 · 夜宴華彩（深色反轉）
+//   thread  古籍線裝 —— 舊紙黃卷 · 青墨雙欄 · 紙纖紋理（書卷）
 // 差異維度：底色明暗 / 紋理 --texture / 裝幀邊框 --frame-border / 圓角 --card-radius / 印章點綴
 
 :root {
@@ -31,6 +32,25 @@
   --hero-wash: radial-gradient(120% 90% at 85% 10%, rgba(70, 68, 60, 0.09), transparent 55%),
     radial-gradient(90% 70% at 10% 95%, rgba(70, 68, 60, 0.06), transparent 60%);
   --frame-border: none;
+}
+
+[data-theme='danqing'] {
+  .app-shell {
+    background-attachment: fixed;
+    background-image:
+      radial-gradient(circle at -54% -43%, #bcf0ae, transparent 64%),
+      radial-gradient(circle at 116% 62%, #bfedd1, transparent 39%),
+      radial-gradient(circle at 42% 174%, #feddb3, transparent 60%);
+
+    .app-header {
+      background: transparent !important;
+    }
+
+    .reading-area {
+      background: transparent !important;
+      backdrop-filter: hue-rotate(40deg);
+    }
+  }
 }
 
 [data-theme='gongbi'] {

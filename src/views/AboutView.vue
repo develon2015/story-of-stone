@@ -27,9 +27,10 @@ const settings = useSettingsStore()
         {{ st('正文以繁體錄入為本，可一鍵轉換簡體；排版仿古籍，豎排右起，亦可橫排。') }}
       </p>
       <p>
-        {{ st('今提供三卷裝幀，可隨意更替：') }}
+        {{ st('今提供四卷裝幀，可隨意更替：') }}
       </p>
       <ul class="themes">
+        <li @click="settings.theme = 'danqing'">{{ st('丹青古豔 —— 赭石鋪底，青綠疊峰，金碧輝映') }}</li>
         <li @click="settings.theme = 'ink'">{{ st('水墨留白 —— 宣紙素白，濃墨朱砂，疏朗極簡') }}</li>
         <li @click="settings.theme = 'gongbi'">{{ st('工筆重彩 —— 絳底泥金，織錦暗紋，夜宴華彩') }}</li>
         <li @click="settings.theme = 'thread'">{{ st('古籍線裝 —— 舊紙黃卷，青墨雙欄，紙纖紋理') }}</li>
